@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+uploads/products/*
+uploads/invoices/*
+!uploads/products/.gitkeep
+!uploads/invoices/.gitkeep

@@ -1,0 +1,55 @@
+TAREA PRINCIPAL:
+Actualmente los tests del backend están creando datos reales en la base de datos MySQL de producción (tienda_deportiva), generando usuarios y registros con emails tipo "test", "carttest", "fullflow", etc.
+
+Esto es un problema porque:
+- La base de datos real se está contaminando con datos de prueba
+- Los tests usan la misma conexión que producción
+- No existe separación entre entorno de testing y desarrollo
+- Se acumulan registros innecesarios en las tablas
+
+OBJETIVO:
+Implementar una solución profesional de testing con aislamiento de base de datos.
+
+REQUISITOS:
+
+1. Crear un entorno de base de datos para testing:
+   - Crear archivo backend/.env.test
+   - Usar una base de datos separada: tienda_deportiva_test
+   - Mantener misma estructura que producción
+
+2. Modificar configuración del backend:
+   - backend/src/config/env.js debe soportar NODE_ENV=test
+   - backend/src/config/database.js debe seleccionar automáticamente la BD según entorno
+
+3. Configurar Jest correctamente:
+   - Crear o actualizar backend/jest.config.js
+   - Asegurar uso de setupFilesAfterEnv o globalSetup/globalTeardown
+   - Configurar limpieza de datos antes y después de tests
+
+4. Implementar limpieza de base de datos:
+   - Eliminar datos creados por tests automáticamente
+   - Evitar acumulación de usuarios con emails tipo test%
+
+5. Evitar contaminación de producción:
+   - NUNCA usar tienda_deportiva cuando NODE_ENV=test
+   - Todos los tests deben correr en tienda_deportiva_test
+
+6. Mantener compatibilidad:
+   - Todos los 33 tests deben seguir pasando
+   - No modificar lógica de negocio de controllers ni services
+   - Solo modificar configuración de entorno y testing
+
+RESTRICCIONES IMPORTANTES:
+- No romper endpoints actuales
+- No cambiar funcionalidad del backend
+- No modificar lógica de autenticación ni JWT
+- Solo cambios de infraestructura de testing
+
+VALIDACIÓN FINAL:
+- npm test debe pasar con 33/33 tests
+- La base de datos tienda_deportiva NO debe tener registros de prueba nuevos
+- Los tests deben ejecutarse de forma aislada
+
+Entregar:
+- Archivos creados/modificados
+- Explicación breve de cambios
